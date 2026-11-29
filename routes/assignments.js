@@ -13,4 +13,18 @@ router.get('/', async (req, res, next) => {
   }
 });
 
+//Get /assignments/new and empty form
+router.get('/new', (req, res)=>{
+    res.render('assignments/new',{title:'Add Assignment'})
+});
+
+router.post('/', async(req,res,next)=>{
+  try{
+    await Assignment.create(req.body)
+    res.redirect('/assignments');
+  }catch (err){
+    next(err);
+  }
+});
+
 module.exports = router;

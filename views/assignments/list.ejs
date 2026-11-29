@@ -7,7 +7,7 @@
     <%assignments.forEach(function(assignment){%>
         <div class="assignment-row">
             <p><%=assignment.title%></p>
-            <p><%=new Date(assignment.dueDate).toLocaleDateStrin()%></p>
+            <p><%=new Date(assignment.dueDate).toLocaleDateString()%></p>
             <p><%=assignment.course%></p>
             <p><%=assignment.goal%></p>
             <p><%=assignment.status%></p>
