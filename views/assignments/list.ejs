@@ -4,8 +4,14 @@
 <%if (assignments.length===0){%>
     <p>No assignments yet</p>
 <%}else{%>
-    <%assignments.forEach(function(a){%>
-    <!--print title, ocurse etc-->
+    <%assignments.forEach(function(assignment){%>
+        <div class="assignment-row">
+            <p><%=assignment.title%></p>
+            <p><%=new Date(assignment.dueDate).toLocaleDateStrin()%></p>
+            <p><%=assignment.course%></p>
+            <p><%=assignment.goal%></p>
+            <p><%=assignment.status%></p>
+     </div>
     <%});%>
 <%}%>
 
