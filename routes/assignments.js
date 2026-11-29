@@ -18,6 +18,7 @@ router.get('/new', (req, res)=>{
     res.render('assignments/new',{title:'Add Assignment'})
 });
 
+//gets assignments
 router.post('/', async(req,res,next)=>{
   try{
     await Assignment.create(req.body)
@@ -43,4 +44,15 @@ router.post('/:id/edit', async(req,res,next)=>{
     next(err);
   }
 });
+
+//Removes one assignment
+router.post('/:id/delete', async(req,res,next)=>{
+  try{
+    await Assignment.findByIdAndDelete(req.params.id);
+    res.redirect('/assignments');
+  }catch(err){
+    next(err);
+  }
+});
+
 module.exports = router;

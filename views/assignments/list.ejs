@@ -1,5 +1,5 @@
 <%-include('../partials/header')%>
-<h1>Assignment</h1>
+<h1>Assignments</h1>
 
 <%if (assignments.length===0){%>
     <p>No assignments yet</p>
@@ -11,8 +11,12 @@
             <p><%=assignment.course%></p>
             <p><%=assignment.goal%></p>
             <p><%=assignment.status%></p>
-            <a href="/assignments/<%=assignment._id%>/edit">Edit</a>"
-     </div>
+            <a href="/assignments/<%=assignment._id%>/edit">Edit</a>
+            <form method="POST" action="/assignments/<%= assignment._id %>/delete"
+                onsubmit="return confirm('Delete this assignment? This cannot be undone.');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </div>
     <%});%>
 <%}%>
 
