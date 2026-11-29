@@ -23,6 +23,5 @@ Styling and external resources
 Sources
 - Claude (Anthropic) helped me debug errors and helped write parts of the code:
   - routes/assignments.js: the list, create, edit and update routes
-  -views/assignments/edit.ejs: the edit form
   - the confirm() pop-up used on the Delete button in views/assignments/list.ejs
 - All other code was written by me.

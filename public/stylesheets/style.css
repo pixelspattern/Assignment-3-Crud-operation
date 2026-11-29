@@ -28,39 +28,47 @@ a{color: var(--accent)}
 
 }
 /*Splash page*/
+
+.main-nav{
+  display:flex;
+  gap:1.5rem;
+}
 .main-nav a {
   color:#170202;
   text-decoration:none;
   margin-right:none;
-.main-nav a:hover{
+
+.main-nav a{
   color:#d6d8cf;
+  text-decoration: none;
   }
 }
 
 .hero{
-  padding:16;
-  max-width:100;
+  padding:3rem 1rem;
+  max-width:40rem;
 }
 .hero h1{
   font-size:3rem;
-  font-weight: 0;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.2rem;
+  margin-bottom: 1.2rem;
 
 
 }
 .hero p{
   color:var(--ink);
-  font-size:12px;
+  font-size: 1rem;
 }
 
 .btn-main{
   display:inline-block;
   background:var(--accent);
   color: #d6d8cf;
-  padding: 1.0;
+  padding: 0.9rem 1.8rem;
   border-radius:0;
   text-decoration:none;
-  font-weight:0;
+  font-weight:700;
 
 }
 /*Forms and buttons*/
