@@ -27,4 +27,20 @@ router.post('/', async(req,res,next)=>{
   }
 });
 
+router.get('/:id/edit', async(req,res,next)=>{
+  try{
+    const assignment=await Assignment.findById(req.params.id);
+    res.render('assignments/edit',{title:'Edit assignment',assignment});
+  }catch (err){
+    next(err);
+  }
+});
+router.post('/:id/edit', async(req,res,next)=>{
+  try{
+    await Assignment.findByIdAndUpdate(req.params.id, req.body,{runValidators:true});
+    res.redirect('/assignments');
+  }catch (err){
+    next(err);
+  }
+});
 module.exports = router;
